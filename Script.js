@@ -16,6 +16,7 @@ async function loadPage(page) {
 
         const html = await response.text();
         content.innerHTML = html;
+        content.scrollTop = 0;
         content.classList.remove("is-loading");
 
         // Set up popup after the page is loaded

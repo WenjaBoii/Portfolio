@@ -104,7 +104,14 @@ body {
     justify-content: flex-start;
     gap: clamp(20px, 2vw, 36px);
     padding: clamp(30px, 2.5vw, 48px);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.Tab_Page {
+    flex: 0 0 100%;
+    min-width: 0;
 }
 
 #Portfolio_Content .Hero_Section_Img,
