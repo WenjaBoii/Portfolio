@@ -215,9 +215,9 @@ body {
 
 .Image_Collection img {
     display: block;
-    width: clamp(280px, 21vw, 360px);
+    width: clamp(260px, 19vw, 330px);
     max-width: 100%;
-    height: clamp(210px, 19vw, 300px);
+    height: clamp(195px, 17vw, 270px);
 
     object-fit: contain;
     flex-shrink: 0;
@@ -366,8 +366,8 @@ body {
     }
 
     .Image_Collection img {
-        width: 420px;
-        height: 340px;
+        width: 380px;
+        height: 310px;
     }
 
     .Download_List a {
