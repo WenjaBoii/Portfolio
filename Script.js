@@ -15,8 +15,19 @@ async function loadPage(page) {
         }
 
         const html = await response.text();
+        const previousPopup = document.querySelector(".Hero_Section > #ImagePopup");
+        if (previousPopup) {
+            previousPopup.remove();
+        }
+
         content.innerHTML = html;
         content.scrollTop = 0;
+
+        const tabPage = content.querySelector(".Tab_Page");
+        if (tabPage) {
+            tabPage.scrollTop = 0;
+        }
+
         content.classList.remove("is-loading");
 
         // Set up popup after the page is loaded
@@ -62,6 +73,11 @@ function setupImagePopup() {
         return;
     }
 
+    const popupHost = document.querySelector(".Hero_Section");
+    if (popupHost) {
+        popupHost.appendChild(popup);
+    }
+
     const images = content.querySelectorAll(".Image_Collection img");
 
     images.forEach(image => {
@@ -92,8 +108,8 @@ function setupImagePopup() {
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-        const popup = content.querySelector("#ImagePopup");
-        const popupImage = content.querySelector("#PopupImage");
+        const popup = document.querySelector("#ImagePopup");
+        const popupImage = document.querySelector("#PopupImage");
 
         if (popup) popup.style.display = "none";
         if (popupImage) popupImage.removeAttribute("src");
