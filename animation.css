@@ -236,6 +236,10 @@ body::after {
         hideBoot 0.5s steps(3) 11.5s forwards;
 }
 
+.Boot_Screen.is-interrupted {
+    animation: hideBoot 0.2s steps(3) forwards;
+}
+
 
 /* ==================================================
    BOOT TEXT
@@ -365,6 +369,26 @@ body::after {
 
     animation:
         showPortfolio 0.5s steps(3) 11.5s forwards;
+}
+
+.Portfolio_Content.is-interrupted {
+    opacity: 1;
+    animation: none;
+    transition: opacity 0.2s ease;
+}
+
+.Portfolio_Content.is-interrupted.is-loading {
+    opacity: 0;
+}
+
+.Portfolio_Content.is-interrupted .Hero_Section_Description h4 {
+    width: auto;
+    animation: none;
+}
+
+.Portfolio_Content.is-interrupted .Hero_Section_Description p {
+    max-width: none;
+    animation: none;
 }
 
 @keyframes showPortfolio {

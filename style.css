@@ -102,21 +102,21 @@ body {
     flex-direction: row;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 20px;
-    padding: 30px;
+    gap: clamp(20px, 2vw, 36px);
+    padding: clamp(30px, 2.5vw, 48px);
     overflow: hidden;
 }
 
 #Portfolio_Content .Hero_Section_Img,
 .Hero_Section_Img {
-    flex: 0 0 350px;
-    width: 350px;
+    flex: 0 0 clamp(320px, 30vw, 480px);
+    width: clamp(320px, 30vw, 480px);
 }
 
 #Portfolio_Content .Hero_Section_Img img,
 .Hero_Section_Img img {
     display: block;
-    width: 350px;
+    width: 100%;
     height: auto;
 }
 
@@ -129,12 +129,12 @@ body {
 
 #Portfolio_Content .Hero_Section_Description h4 {
     margin: 0 0 5px;
-    font-size: 64px;
+    font-size: clamp(60px, 5vw, 92px);
 }
 
 #Portfolio_Content .Hero_Section_Description p {
     margin: 0;
-    font-size: 24px;
+    font-size: clamp(24px, 2vw, 36px);
 }
 
 
@@ -199,18 +199,18 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 20px;
+    gap: clamp(18px, 1.5vw, 30px);
 
     width: 100%;
     max-width: 100%;
-    padding: 20px;
+    padding: clamp(16px, 1.5vw, 30px);
 }
 
 .Image_Collection img {
     display: block;
-    width: 250px;
+    width: clamp(280px, 21vw, 360px);
     max-width: 100%;
-    height: 180px;
+    height: clamp(210px, 19vw, 300px);
 
     object-fit: contain;
     flex-shrink: 0;
@@ -221,6 +221,44 @@ body {
 
 .Image_Collection img:hover {
     transform: scale(1.04);
+}
+
+.Tab_Page h2 {
+    font-size: clamp(28px, 2.2vw, 40px);
+}
+
+.Tab_Page h3 {
+    font-size: clamp(22px, 1.8vw, 32px);
+}
+
+
+/* ========================================
+   DOWNLOADABLE FILES
+======================================== */
+
+.Download_List {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+    margin: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.Download_List a {
+    display: block;
+    padding: 18px 20px;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-size: clamp(17px, 1.2vw, 22px);
+}
+
+.Download_List a:hover,
+.Download_List a:focus-visible {
+    background-color: whitesmoke;
+    color: black;
 }
 
 
@@ -275,4 +313,52 @@ body {
 .Popup_Close:hover {
     color: #aaa;
 }
-```
+
+
+/* ========================================
+   LARGE SCREEN CONTENT SCALE
+======================================== */
+
+@media (min-width: 1920px) {
+    #Portfolio_Content,
+    .Portfolio_Content {
+        gap: 48px;
+        padding: 72px;
+    }
+
+    #Portfolio_Content .Hero_Section_Img,
+    .Hero_Section_Img {
+        flex-basis: 520px;
+        width: 520px;
+    }
+
+    #Portfolio_Content .Hero_Section_Img img,
+    .Hero_Section_Img img {
+        width: 100%;
+    }
+
+    #Portfolio_Content .Hero_Section_Description h4 {
+        font-size: 96px;
+    }
+
+    #Portfolio_Content .Hero_Section_Description p {
+        font-size: 38px;
+    }
+
+    .Tab_Page h2 {
+        font-size: 42px;
+    }
+
+    .Image_Collection {
+        gap: 36px;
+    }
+
+    .Image_Collection img {
+        width: 420px;
+        height: 340px;
+    }
+
+    .Download_List a {
+        font-size: 22px;
+    }
+}

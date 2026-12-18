@@ -16,6 +16,7 @@ async function loadPage(page) {
 
         const html = await response.text();
         content.innerHTML = html;
+        content.classList.remove("is-loading");
 
         // Set up popup after the page is loaded
         setupImagePopup();
@@ -30,6 +31,19 @@ async function loadPage(page) {
     } catch (error) {
         console.error(error);
         content.innerHTML = "<p>ERROR: Could not load page.</p>";
+        content.classList.remove("is-loading");
+    }
+}
+
+function interruptBootScreen() {
+    const bootScreen = document.querySelector(".Boot_Screen");
+
+    if (bootScreen) {
+        bootScreen.classList.add("is-interrupted");
+    }
+
+    if (content) {
+        content.classList.add("is-interrupted", "is-loading");
     }
 }
 
@@ -38,7 +52,11 @@ function setupImagePopup() {
     const popupImage = content.querySelector("#PopupImage");
     const closeButton = content.querySelector(".Popup_Close");
 
-    if (!popup || !popupImage || !closeButton) {
+    if (!popup) {
+        return;
+    }
+
+    if (!popupImage || !closeButton) {
         console.error("Popup elements not found in loaded page.");
         return;
     }
@@ -84,6 +102,8 @@ document.addEventListener("keydown", event => {
 tabs.forEach(tab => {
     tab.addEventListener("click", function(event) {
         event.preventDefault();
+
+        interruptBootScreen();
 
         const page = this.getAttribute("href");
 
